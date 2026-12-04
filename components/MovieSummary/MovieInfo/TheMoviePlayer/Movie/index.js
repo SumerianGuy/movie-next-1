@@ -48,82 +48,32 @@ const MoviePlayer = ({ videoUrl }) => {
   }, [])
 
 
-  // useEffect(() => {
-  //   const handleFirstClick = () => {
-  //     let trafficSource = "worldwide_other";
-  //     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-  //     if (timeZone.includes("America") || timeZone.includes("US")) {
-  //       trafficSource = "USA";
-  //     } else if (timeZone.includes("Calcutta") || timeZone.includes("Asia/Kolkata")) {
-  //       trafficSource = "India";
-  //     }
-
-  //     // Split up cleanly so you can see the tracking path explicitly:
-  //     const domain = "https://hippogrypos.com";
-  //     const path = "/or/djex/ejzdem";
-  //     const params = "?source_id=movie_player&subid1=";
-      
-  //     const smartLinkUrl = domain + path + params + trafficSource;
-      
-  //     window.open(smartLinkUrl, '_blank');
-  //     document.removeEventListener('click', handleFirstClick);
-  //   };
-
-  //   document.addEventListener('click', handleFirstClick);
-  //   return () => document.removeEventListener('click', handleFirstClick);
-  // }, []);
-
-
-    // First ad - first click
-  // useEffect(() => {
-  //   const handleFirstClick = () => {
-  //     const script = document.createElement("script");
-  //     script.type = "text/javascript";
-  //     script.src = "https://s0-greate.net/p/2976373";
-  //     script.async = true;
-  //     script.referrerPolicy = "no-referrer-when-downgrade";
-
-  //     document.body.appendChild(script);
-  //     document.removeEventListener("click", handleFirstClick);
-  //   };
-
-  //   document.addEventListener("click", handleFirstClick);
-
-  //   return () => {
-  //     document.removeEventListener("click", handleFirstClick);
-  //   };
-  // }, []);
-
-  // useEffect(() => {
-  //     const script = document.createElement("script");
-
-  //     script.type = "text/javascript";
-  //     script.src =
-  //       "//helplessfew.com/c.De9/6Hb_2F5/lDSWWuQA9/N/zyAyyKOoDjI/1VMiyO0Q3YM/DQIy4XMtjMUp3g";
-
-  //     script.async = true;
-  //     script.referrerPolicy = "no-referrer-when-downgrade";
-
-  //     document.body.appendChild(script);
-
-  //     return () => {
-  //       document.body.removeChild(script);
-  //     };
-  //   }, []);
-
-
-
+  //adsterra test
   useEffect(() => {
-  const script = document.createElement("script");
+    const script = document.createElement("script");
+    script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
+    script.setAttribute("data-cfasync", "false");
+    script.async = true; // Equivalent to adding the attribute dynamically
 
-  script.src = "/antiadblock.js";
-  script.async = true;
+    document.body.appendChild(script);
 
-  document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
-  return () => script.remove();
-}, []);
+
+//adhilltops
+//   useEffect(() => {
+//   const script = document.createElement("script");
+
+//   script.src = "/antiadblock.js";
+//   script.async = true;
+
+//   document.body.appendChild(script);
+
+//   return () => script.remove();
+// }, []);
 
 
   const blockedTmdbIds = ["1147710", "292740", "387931", "725435"]
