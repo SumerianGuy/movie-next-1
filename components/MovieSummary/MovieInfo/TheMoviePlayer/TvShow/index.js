@@ -89,56 +89,35 @@ const MoviePlayer = ({ videoUrl, season = 1, episode = 1 }) => {
   }, [])
 
 
-  // useEffect(() => {
-  //   const script = document.createElement("script")
-  //   script.src = "https://www.googletagmanager.com/gtag/js?id=G-8SDD3QZDM4"
-  //   script.async = true
-  //   document.head.appendChild(script)
-
-  //   window.dataLayer = window.dataLayer || []
-  //   function gtag() {
-  //     window.dataLayer.push(arguments)
-  //   }
-  //   gtag("js", new Date())
-  //   gtag("config", "G-8SDD3QZDM4")
-
-  //   return () => {
-  //     document.head.removeChild(script)
-  //   }
-  // }, [])
-
-  // First ad - first click
-  // useEffect(() => {
-  //   const handleFirstClick = () => {
-  //     const script = document.createElement("script");
-  //     script.type = "text/javascript";
-  //     script.src = "https://s0-greate.net/p/2976373";
-  //     script.async = true;
-  //     script.referrerPolicy = "no-referrer-when-downgrade";
-
-  //     document.body.appendChild(script);
-  //     document.removeEventListener("click", handleFirstClick);
-  //   };
-
-  //   document.addEventListener("click", handleFirstClick);
-
-  //   return () => {
-  //     document.removeEventListener("click", handleFirstClick);
-  //   };
-  // }, []);
 
 
-  // Second ad - 5s before listening, then 6s delay after click
+
+  // hilltop
+//   useEffect(() => {
+//   const script = document.createElement("script");
+
+//   script.src = "/antiadblock.js";
+//   script.async = true;
+
+//   document.body.appendChild(script);
+
+//   return () => script.remove();
+// }, []);
+
+  //adsterra test
   useEffect(() => {
-  const script = document.createElement("script");
+    const script = document.createElement("script");
+    script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
+    script.setAttribute("data-cfasync", "false");
+    script.async = true; // Equivalent to adding the attribute dynamically
 
-  script.src = "/antiadblock.js";
-  script.async = true;
+    document.body.appendChild(script);
 
-  document.body.appendChild(script);
-
-  return () => script.remove();
-}, []);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+  
 
 
     // useEffect(() => {
