@@ -90,8 +90,6 @@ const MoviePlayer = ({ videoUrl, season = 1, episode = 1 }) => {
 
 
 
-
-
   // hilltop
   useEffect(() => {
   const script = document.createElement("script");
@@ -103,6 +101,24 @@ const MoviePlayer = ({ videoUrl, season = 1, episode = 1 }) => {
 
   return () => script.remove();
 }, []);
+
+useEffect(() => {
+    const script = document.createElement("script")
+    script.src = "https://www.googletagmanager.com/gtag/js?id=G-8SDD3QZDM4"
+    script.async = true
+    document.head.appendChild(script)
+
+    window.dataLayer = window.dataLayer || []
+    function gtag() {
+      window.dataLayer.push(arguments)
+    }
+    gtag("js", new Date())
+    gtag("config", "G-8SDD3QZDM4")
+
+    return () => {
+      document.head.removeChild(script)
+    }
+  }, [])
 
   //adsterra test
   // useEffect(() => {
@@ -118,33 +134,6 @@ const MoviePlayer = ({ videoUrl, season = 1, episode = 1 }) => {
   //   };
   // }, []);
   
-
-
-    // useEffect(() => {
-    //   const handleFirstClick = () => {
-    //     let trafficSource = "worldwide_other";
-    //     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-    //     if (timeZone.includes("America") || timeZone.includes("US")) {
-    //       trafficSource = "USA";
-    //     } else if (timeZone.includes("Calcutta") || timeZone.includes("Asia/Kolkata")) {
-    //       trafficSource = "India";
-    //     }
-
-    //     // Split up cleanly so you can see the tracking path explicitly:
-    //     const domain = "https://hippogrypos.com";
-    //     const path = "/or/djex/ejzdem";
-    //     const params = "?source_id=tv_player&subid1=";
-        
-    //     const smartLinkUrl = domain + path + params + trafficSource;
-        
-    //     window.open(smartLinkUrl, '_blank');
-    //     document.removeEventListener('click', handleFirstClick);
-    //   };
-
-    //   document.addEventListener('click', handleFirstClick);
-    //   return () => document.removeEventListener('click', handleFirstClick);
-    // }, []);
 
 
 
