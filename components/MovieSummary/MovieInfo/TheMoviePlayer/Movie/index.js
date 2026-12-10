@@ -3,28 +3,29 @@
 import { useState, useEffect } from "react"
 import Cookies from "js-cookie"
 
-const MoviePlayer = ({ videoUrl }) => {
-  const [activeServer, setActiveServer] = useState(0)
-  const [isLoading, setIsLoading] = useState(true)
 
-  const servers = [
-    {
+const MoviePlayer = ({ videoUrl }) => {
+  const servers = [{
       name: "VidSrcSh",
-      url: `https://vidsrc.sh${videoUrl}?autoPlay=true`,
+      url: `https://vidsrc.sh/embed/movie/${videoUrl}?autoPlay=true`,
     },
+    
     {
       name: "vsembed",
-      url: `https://vsembed.ru${videoUrl}`,
+      url: `https://vsembed.ru/embed/movie/${videoUrl}`,
     },
     {
       name: "videasy",
-      url: `https://videasy.net${videoUrl}`,
+      url: `https://player.videasy.net/movie/${videoUrl}`,
     },
     {
       name: "111Movies",
-      url: `https://111movies.net${videoUrl}`,
+      url: `https://111movies.net/movie/${videoUrl}`,
     },
   ]
+
+  const [activeServer, setActiveServer] = useState(0)
+  const [isLoading, setIsLoading] = useState(true)
 
   // 1. BULLETPROOF DOMAIN ROTATOR HOOK
   useEffect(() => {
