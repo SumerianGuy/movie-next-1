@@ -16,6 +16,41 @@ const MoviePlayer = ({ videoUrl, season = 1, episode = 1 }) => {
   const [selectedEpisode, setSelectedEpisode] = useState(null)
   const [episodeInfo, setEpisodeInfo] = useState(null)
 
+  // 1. BULLETPROOF DOMAIN ROTATOR HOOK
+  useEffect(() => {
+    const activeDomains = ['flixwave.online', 'flixwave.lol', 'flixwave.net']
+    const currentHost = window.location.hostname.replace(/^www\./, '')
+    const pathname = window.location.pathname
+    const search = window.location.search
+
+    // Rescue users from the dead .live domain immediately
+    if (currentHost === 'flixwave.live') {
+      const backup = activeDomains[Math.floor(Math.random() * activeDomains.length)]
+      window.location.replace(`https://www.${backup}${pathname}${search}`)
+      return
+    }
+
+    let assignedDomain = ''
+    try {
+      assignedDomain = sessionStorage.getItem('fx_assigned')
+    } catch (e) {
+      return // Exit gracefully if sessionStorage is locked/sandboxed by extensions
+    }
+
+    // Even 33.3% load balancing distribution split
+    if (!assignedDomain) {
+      assignedDomain = activeDomains[Math.floor(Math.random() * activeDomains.length)]
+      try {
+        sessionStorage.setItem('fx_assigned', assignedDomain)
+      } catch (e) {}
+    }
+
+    // Force redirection if domain doesn't match current assignment
+    if (currentHost !== assignedDomain) {
+      window.location.replace(`https://www.${assignedDomain}${pathname}${search}`)
+    }
+  }, [])
+
   useEffect(() => {
     const { season: seasonQueryParam, episode: episodeQueryParam } = router.query
     setSeasonId(seasonQueryParam ?? "1")
@@ -53,23 +88,19 @@ const MoviePlayer = ({ videoUrl, season = 1, episode = 1 }) => {
     const servers = [
       {
         name: "VidSrcSh",
-        url: `https://vidsrc.sh/embed/tv/${videoUrl}/${season}/${episode}`,
+        url: `https://vidsrc.sh{videoUrl}/${season}/${episode}`,
       },
       {
         name: "vsembed",
-        url: `https://vsembed.ru/embed/tv?tmdb=${videoUrl}&season=${season}&episode=${episode}`,
+        url: `https://vsembed.ru{videoUrl}&season=${season}&episode=${episode}`,
       },
-      // {
-      //   name: "CC",
-      //   url: `https://vidsrc.win/watch/${videoUrl}/${season}/${episode}?autoPlay=true`,
-      // },
       {
         name: "111Movies",
-        url: `https://111movies.net/tv/${videoUrl}/${season}/${episode}`,
+        url: `https://111movies.net{videoUrl}/${season}/${episode}`,
       },
       {
         name: "FullHD",
-        url: `https://player.videasy.net/tv/${videoUrl}/${season}/${episode}?nextEpisode=false&autoplayNextEpisode=false&episodeSelector=false&color=#E50914`,
+        url: `https://videasy.net{videoUrl}/${season}/${episode}?nextEpisode=false&autoplayNextEpisode=false&episodeSelector=false&color=#E50914`,
       },
     ]
 
@@ -88,54 +119,35 @@ const MoviePlayer = ({ videoUrl, season = 1, episode = 1 }) => {
     }
   }, [])
 
-
-
-  // hilltop
+  // Hilltop / Anti-Adblock Script
   useEffect(() => {
-  const script = document.createElement("script");
-
-  script.src = "/antiadblock.js";
-  script.async = true;
-
-  document.body.appendChild(script);
-
-  return () => script.remove();
-}, []);
-
-useEffect(() => {
     const script = document.createElement("script")
-    script.src = "https://www.googletagmanager.com/gtag/js?id=G-8SDD3QZDM4"
+    script.src = "/antiadblock.js"
+    script.async = true
+    document.body.appendChild(script)
+
+    return () => script.remove()
+  }, [])
+
+  // GOOGLE ANALYTICS (CROSS-DOMAIN COMPATIBLE SETUP)
+  useEffect(() => {
+    const script = document.createElement("script")
+    script.src = "https://googletagmanager.com"
     script.async = true
     document.head.appendChild(script)
 
     window.dataLayer = window.dataLayer || []
-    function gtag() {
-      window.dataLayer.push(arguments)
+    window.gtag = function (...args) {
+      window.dataLayer.push(args)
     }
-    gtag("js", new Date())
-    gtag("config", "G-8SDD3QZDM4")
+    
+    window.gtag("js", new Date())
+    window.gtag("config", "G-8SDD3QZDM4")
 
     return () => {
       document.head.removeChild(script)
     }
   }, [])
-
-  //adsterra test
-  // useEffect(() => {
-  //   const script = document.createElement("script");
-  //   script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
-  //   script.setAttribute("data-cfasync", "false");
-  //   script.async = true; // Equivalent to adding the attribute dynamically
-
-  //   document.body.appendChild(script);
-
-  //   return () => {
-  //     document.body.removeChild(script);
-  //   };
-  // }, []);
-  
-
-
 
   const blockedTmdbIds = ["292740", "61441"]
 
@@ -313,6 +325,7 @@ useEffect(() => {
           display: flex;
           justify-content: center;
           align-items: center;
+
           z-index: 10;
           border-radius: 6px;
         }
