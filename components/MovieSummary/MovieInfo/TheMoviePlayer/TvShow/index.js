@@ -103,6 +103,10 @@ const generateServers = () => {
         url: `https://111movies.net/tv/${videoUrl}/${season}/${episode}`,
       },
       {
+        name: "vidlink",
+        url: `https://vidlink.pro/tv/${videoUrl}/${season}/${episode}`,
+      },
+      {
         name: "FullHD",
         url: `https://player.videasy.net/tv/${videoUrl}/${season}/${episode}?nextEpisode=false&autoplayNextEpisode=false&episodeSelector=false&color=#E50914`,
       },
@@ -133,20 +137,35 @@ const generateServers = () => {
     return () => script.remove()
   }, [])
 
+
+
+    // 3. ADSTERRA INTEGRATION
+  // useEffect(() => {
+  //   const script = document.createElement("script");
+  //   script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
+  //   script.setAttribute("data-cfasync", "false");
+  //   script.async = true; // Equivalent to adding the attribute dynamically
+
+  //   document.body.appendChild(script);
+
+  //   return () => {
+  //     document.body.removeChild(script);
+  //   };
+  // }, []);
+
   // GOOGLE ANALYTICS (CROSS-DOMAIN COMPATIBLE SETUP)
   useEffect(() => {
     const script = document.createElement("script")
-    script.src = "https://googletagmanager.com"
+    script.src = "https://www.googletagmanager.com/gtag/js?id=G-8SDD3QZDM4"
     script.async = true
     document.head.appendChild(script)
 
     window.dataLayer = window.dataLayer || []
-    window.gtag = function (...args) {
-      window.dataLayer.push(args)
+    function gtag() {
+      window.dataLayer.push(arguments)
     }
-    
-    window.gtag("js", new Date())
-    window.gtag("config", "G-8SDD3QZDM4")
+    gtag("js", new Date())
+    gtag("config", "G-8SDD3QZDM4")
 
     return () => {
       document.head.removeChild(script)

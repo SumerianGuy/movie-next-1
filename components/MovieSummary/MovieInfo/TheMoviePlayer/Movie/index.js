@@ -4,6 +4,10 @@ import { useState, useEffect } from "react"
 import Cookies from "js-cookie"
 
 
+
+const [activeServer, setActiveServer] = useState(0)
+const [isLoading, setIsLoading] = useState(true)
+
 const MoviePlayer = ({ videoUrl }) => {
   const servers = [{
       name: "VidSrcSh",
@@ -14,18 +18,19 @@ const MoviePlayer = ({ videoUrl }) => {
       name: "vsembed",
       url: `https://vsembed.ru/embed/movie/${videoUrl}`,
     },
+    // {
+    //   name: "videasy",
+    //   url: `https://player.videasy.net/movie/${videoUrl}`,
+    // },
     {
-      name: "videasy",
-      url: `https://player.videasy.net/movie/${videoUrl}`,
+      name: "vidlink",
+      url: `https://vidlink.pro/movie/${videoUrl}`,
     },
     {
       name: "111Movies",
       url: `https://111movies.net/movie/${videoUrl}`,
     },
   ]
-
-  const [activeServer, setActiveServer] = useState(0)
-  const [isLoading, setIsLoading] = useState(true)
 
   // 1. BULLETPROOF DOMAIN ROTATOR HOOK
   useEffect(() => {
@@ -84,31 +89,31 @@ const MoviePlayer = ({ videoUrl }) => {
 
   // 3. ADSTERRA INTEGRATION
   useEffect(() => {
-    const script = document.createElement("script")
-    script.src = "https://aarems.org"
-    script.setAttribute("data-cfasync", "false")
-    script.async = true
+    const script = document.createElement("script");
+    script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
+    script.setAttribute("data-cfasync", "false");
+    script.async = true; // Equivalent to adding the attribute dynamically
 
-    document.body.appendChild(script)
+    document.body.appendChild(script);
+
     return () => {
-      document.body.removeChild(script)
-    }
-  }, [])
+      document.body.removeChild(script);
+    };
+  }, []);
 
   // 4. GOOGLE ANALYTICS (CROSS-DOMAIN COMPATIBLE SETUP)
   useEffect(() => {
     const script = document.createElement("script")
-    script.src = "https://googletagmanager.com"
+    script.src = "https://www.googletagmanager.com/gtag/js?id=G-8SDD3QZDM4"
     script.async = true
     document.head.appendChild(script)
 
     window.dataLayer = window.dataLayer || []
-    window.gtag = function (...args) {
-      window.dataLayer.push(args)
+    function gtag() {
+      window.dataLayer.push(arguments)
     }
-    
-    window.gtag("js", new Date())
-    window.gtag("config", "G-8SDD3QZDM4")
+    gtag("js", new Date())
+    gtag("config", "G-8SDD3QZDM4")
 
     return () => {
       document.head.removeChild(script)
