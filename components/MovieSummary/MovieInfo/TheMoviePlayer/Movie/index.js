@@ -3,11 +3,6 @@
 import { useState, useEffect } from "react"
 import Cookies from "js-cookie"
 
-
-
-const [activeServer, setActiveServer] = useState(0)
-const [isLoading, setIsLoading] = useState(true)
-
 const MoviePlayer = ({ videoUrl }) => {
   const servers = [{
       name: "VidSrcSh",
@@ -31,6 +26,9 @@ const MoviePlayer = ({ videoUrl }) => {
       url: `https://111movies.net/movie/${videoUrl}`,
     },
   ]
+
+  const [activeServer, setActiveServer] = useState(0)
+  const [isLoading, setIsLoading] = useState(true)
 
   // 1. BULLETPROOF DOMAIN ROTATOR HOOK
   useEffect(() => {
