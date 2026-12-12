@@ -27,6 +27,10 @@ const MoviePlayer = ({ videoUrl }) => {
     },
   ]
 
+  const [activeServer, setActiveServer] = useState(0)
+  const [isLoading, setIsLoading] = useState(true)
+
+
   // 2. MOVIE PLAYER SERVER INITIALISATION
   useEffect(() => {
     const savedServer = Cookies.get("activeMovieServer")
