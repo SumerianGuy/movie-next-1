@@ -27,44 +27,6 @@ const MoviePlayer = ({ videoUrl }) => {
     },
   ]
 
-  const [activeServer, setActiveServer] = useState(0)
-  const [isLoading, setIsLoading] = useState(true)
-
-  // 1. BULLETPROOF DOMAIN ROTATOR HOOK
-  useEffect(() => {
-    const activeDomains = ['flixwave.online', 'flixwave.lol', 'flixwave.net']
-    const currentHost = window.location.hostname.replace(/^www\./, '')
-    const pathname = window.location.pathname
-    const search = window.location.search
-
-    // Rescue users from the dead .live domain immediately
-    if (currentHost === 'flixwave.live') {
-      const backup = activeDomains[Math.floor(Math.random() * activeDomains.length)]
-      window.location.replace(`https://www.${backup}${pathname}${search}`)
-      return
-    }
-
-    let assignedDomain = ''
-    try {
-      assignedDomain = sessionStorage.getItem('fx_assigned')
-    } catch (e) {
-      return // Exit gracefully if sessionStorage is locked/sandboxed
-    }
-
-    // Even 33.3% load balancing distribution split
-    if (!assignedDomain) {
-      assignedDomain = activeDomains[Math.floor(Math.random() * activeDomains.length)]
-      try {
-        sessionStorage.setItem('fx_assigned', assignedDomain)
-      } catch (e) {}
-    }
-
-    // Force redirection if domain doesn't match current assignment
-    if (currentHost !== assignedDomain) {
-      window.location.replace(`https://www.${assignedDomain}${pathname}${search}`)
-    }
-  }, [])
-
   // 2. MOVIE PLAYER SERVER INITIALISATION
   useEffect(() => {
     const savedServer = Cookies.get("activeMovieServer")
@@ -99,24 +61,6 @@ const MoviePlayer = ({ videoUrl }) => {
     };
   }, []);
 
-  // 4. GOOGLE ANALYTICS (CROSS-DOMAIN COMPATIBLE SETUP)
-  // useEffect(() => {
-  //   const script = document.createElement("script")
-  //   script.src = "https://www.googletagmanager.com/gtag/js?id=G-8SDD3QZDM4"
-  //   script.async = true
-  //   document.head.appendChild(script)
-
-  //   window.dataLayer = window.dataLayer || []
-  //   function gtag() {
-  //     window.dataLayer.push(arguments)
-  //   }
-  //   gtag("js", new Date())
-  //   gtag("config", "G-8SDD3QZDM4")
-
-  //   return () => {
-  //     document.head.removeChild(script)
-  //   }
-  // }, [])
 
   // DMCA Blocked TMDB ID Filtering
   const blockedTmdbIds = ["1147710", "292740", "387931", "725435"]
