@@ -4,22 +4,30 @@ import { useState, useEffect } from "react"
 import Cookies from "js-cookie"
 
 const MoviePlayer = ({ videoUrl }) => {
-  const servers = [{
+  const servers = [
+    {
       name: "VidSrcSh",
       url: `https://vidsrc.sh/embed/movie/${videoUrl}?autoPlay=true`,
     },
-    
+    {
+      name: "FUllHD",
+      url: `https://111movies.net/movie/${videoUrl}`,
+    },
     {
       name: "vsembed",
       url: `https://vsembed.ru/embed/movie/${videoUrl}`,
     },
-    // {
-    //   name: "videasy",
-    //   url: `https://player.videasy.net/movie/${videoUrl}`,
-    // },
+    {
+      name: "Vidmov",
+      url: `https://vidsrc.mov/embed/movie/${videoUrl}?autoPlay=true`,
+    },
     {
       name: "vidlink",
       url: `https://vidlink.pro/movie/${videoUrl}`,
+    },
+    {
+      name: "Auto",
+      url: `https://autoembed.sbs/embed/${videoUrl}?autoplay=true`,
     },
     {
       name: "111Movies",
@@ -52,27 +60,27 @@ const MoviePlayer = ({ videoUrl }) => {
   }, [servers.length])
 
   // 3. ADSTERRA INTEGRATION
-  // useEffect(() => {
-  //   const script = document.createElement("script");
-  //   script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
-  //   script.setAttribute("data-cfasync", "false");
-  //   script.async = true; // Equivalent to adding the attribute dynamically
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
+    script.setAttribute("data-cfasync", "false");
+    script.async = true; // Equivalent to adding the attribute dynamically
 
-  //   document.body.appendChild(script);
+    document.body.appendChild(script);
 
-  //   return () => {
-  //     document.body.removeChild(script);
-  //   };
-  // }, []);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
-    useEffect(() => {
-    const script = document.createElement("script")
-    script.src = "/antiadblock.js"
-    script.async = true
-    document.body.appendChild(script)
+  //   useEffect(() => {
+  //   const script = document.createElement("script")
+  //   script.src = "/antiadblock.js"
+  //   script.async = true
+  //   document.body.appendChild(script)
 
-    return () => script.remove()
-  }, [])
+  //   return () => script.remove()
+  // }, [])
 
 
   // DMCA Blocked TMDB ID Filtering

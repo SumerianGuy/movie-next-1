@@ -56,24 +56,28 @@ const generateServers = () => {
         url: `https://vidsrc.sh/embed/tv/${videoUrl}/${season}/${episode}`,
       },
       {
-        name: "vsembed",
+        name: "Vidto",
         url: `https://vsembed.ru/embed/tv?tmdb=${videoUrl}&season=${season}&episode=${episode}`,
       },
-      // {
-      //   name: "CC",
-      //   url: `https://vidsrc.win/watch/${videoUrl}/${season}/${episode}?autoPlay=true`,
-      // },
       {
-        name: "111Movies",
-        url: `https://111movies.net/tv/${videoUrl}/${season}/${episode}`,
+        name: "Vidmov",
+        url: `https://vidsrc.mov/embed/tv/${videoUrl}/${season}/${episode}`,
       },
       {
-        name: "vidlink",
+        name: "vidli",
         url: `https://vidlink.pro/tv/${videoUrl}/${season}/${episode}`,
       },
       {
-        name: "FullHD",
-        url: `https://player.videasy.net/tv/${videoUrl}/${season}/${episode}?nextEpisode=false&autoplayNextEpisode=false&episodeSelector=false&color=#E50914`,
+        name: "videz",
+        url: `https://videasy.xyz/embed/tv/${videoUrl}/${season}/${episode}`,
+      },
+      {
+        name: "Super",
+        url: `https://multiembed.mov/?video_id=${videoUrl}&tmdb=1&s=${season}&e=${episode}`,
+      },
+      {
+        name: "FUllHD",
+        url: `https://111movies.net/tv/${videoUrl}/${season}/${episode}`,
       },
     ]
 
@@ -93,30 +97,30 @@ const generateServers = () => {
   }, [])
 
   // Hilltop / Anti-Adblock Script
-  useEffect(() => {
-    const script = document.createElement("script")
-    script.src = "/antiadblock.js"
-    script.async = true
-    document.body.appendChild(script)
+  // useEffect(() => {
+  //   const script = document.createElement("script")
+  //   script.src = "/antiadblock.js"
+  //   script.async = true
+  //   document.body.appendChild(script)
 
-    return () => script.remove()
-  }, [])
+  //   return () => script.remove()
+  // }, [])
 
 
 
   // 3. ADSTERRA INTEGRATION
-  // useEffect(() => {
-  //   const script = document.createElement("script");
-  //   script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
-  //   script.setAttribute("data-cfasync", "false");
-  //   script.async = true; // Equivalent to adding the attribute dynamically
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
+    script.setAttribute("data-cfasync", "false");
+    script.async = true; // Equivalent to adding the attribute dynamically
 
-  //   document.body.appendChild(script);
+    document.body.appendChild(script);
 
-  //   return () => {
-  //     document.body.removeChild(script);
-  //   };
-  // }, []);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   // GOOGLE ANALYTICS (CROSS-DOMAIN COMPATIBLE SETUP)
   // useEffect(() => {
