@@ -97,30 +97,30 @@ const generateServers = () => {
   }, [])
 
   // Hilltop / Anti-Adblock Script
-  // useEffect(() => {
-  //   const script = document.createElement("script")
-  //   script.src = "/antiadblock.js"
-  //   script.async = true
-  //   document.body.appendChild(script)
+  useEffect(() => {
+    const script = document.createElement("script")
+    script.src = "/antiadblock.js"
+    script.async = true
+    document.body.appendChild(script)
 
-  //   return () => script.remove()
-  // }, [])
+    return () => script.remove()
+  }, [])
 
 
 
   // 3. ADSTERRA INTEGRATION
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
-    script.setAttribute("data-cfasync", "false");
-    script.async = true; // Equivalent to adding the attribute dynamically
+  // useEffect(() => {
+  //   const script = document.createElement("script");
+  //   script.src = "https://aarems.org/1/fdd4202a4224dd2848bc512adae34d38";
+  //   script.setAttribute("data-cfasync", "false");
+  //   script.async = true; // Equivalent to adding the attribute dynamically
 
-    document.body.appendChild(script);
+  //   document.body.appendChild(script);
 
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
+  //   return () => {
+  //     document.body.removeChild(script);
+  //   };
+  // }, []);
 
   // GOOGLE ANALYTICS (CROSS-DOMAIN COMPATIBLE SETUP)
   // useEffect(() => {
